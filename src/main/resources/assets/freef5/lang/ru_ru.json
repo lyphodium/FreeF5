@@ -21,5 +21,6 @@
 	"option.freef5.support_swimming": "Плавание",
 	"option.freef5.support_swimming.tooltip": "Свободная камера в воде и при плавании. По умолчанию выкл для чистой ванилы.",
 	"option.freef5.support_elytra": "Элитры",
-	"option.freef5.support_elytra.tooltip": "Свободная камера при полёте на элитрах. По умолчанию выкл для ванильного полёта."
+	"option.freef5.support_elytra.tooltip": "Свободная камера при полёте на элитрах. По умолчанию выкл для ванильного полёта.",
+	"tooltip.freef5.author_link": "Открыть lyphodium на GitHub"
 }

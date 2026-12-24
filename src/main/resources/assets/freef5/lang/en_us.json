@@ -21,5 +21,6 @@
 	"option.freef5.support_swimming": "Swimming",
 	"option.freef5.support_swimming.tooltip": "Enable free camera in water and while swimming. Off by default for vanilla behavior.",
 	"option.freef5.support_elytra": "Elytra",
-	"option.freef5.support_elytra.tooltip": "Enable free camera while gliding with elytra. Off by default for vanilla flight."
+	"option.freef5.support_elytra.tooltip": "Enable free camera while gliding with elytra. Off by default for vanilla flight.",
+	"tooltip.freef5.author_link": "Open lyphodium on GitHub"
 }

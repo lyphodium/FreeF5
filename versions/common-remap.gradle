@@ -1,0 +1,54 @@
+// Shared build logic for obfuscated Minecraft targets (1.20.x - 1.21.x) using Fabric Loom Remap.
+
+def generatedSrc = layout.buildDirectory.dir('generated-src')
+def ownSrc = file('src/main/java')
+def javaRelease = project.hasProperty('java_release') ? project.property('java_release').toInteger() : 21
+def mixinCompat = project.hasProperty('mixin_compat') ? project.property('mixin_compat').toString() : "JAVA_${javaRelease}"
+
+def prepareSources = tasks.register('prepareSources', Sync) {
+	into generatedSrc
+	from(rootProject.file('src/main/java')) {
+		exclude { details ->
+			!details.isDirectory() && new File(ownSrc, details.relativePath.pathString).exists()
+		}
+	}
+	from(ownSrc)
+}
+
+sourceSets.main.java.srcDirs = [generatedSrc]
+
+tasks.named('compileJava') {
+	dependsOn prepareSources
+}
+
+processResources {
+	def modVersion = project.version
+	inputs.property 'version', modVersion
+
+	from(rootProject.file('src/main/resources')) {
+		exclude 'fabric.mod.json'
+		exclude 'freef5.mixins.json'
+	}
+	filesMatching('fabric.mod.json') {
+		expand 'version': modVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = javaRelease
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(javaRelease < 21 ? 21 : javaRelease)
+	}
+	sourceCompatibility = JavaVersion.toVersion(javaRelease)
+	targetCompatibility = JavaVersion.toVersion(javaRelease)
+}
+
+jar {
+	from(rootProject.file('LICENSE')) {
+		rename { "${it}_freef5" }
+	}
+}

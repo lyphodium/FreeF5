@@ -10,4 +10,4 @@ pluginManagement {
 }
 
 rootProject.name = 'freef5'
-include 'versions:mc26.2', 'versions:mc26.1'
+include 'versions:mc26.3', 'versions:mc26.2', 'versions:mc26.1', 'versions:mc1.21.11', 'versions:mc1.21.4', 'versions:mc1.21.1', 'versions:mc1.20.1'

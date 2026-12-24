@@ -13,7 +13,7 @@
 [English](README.md) | [Русский](README.ru.md)
 
 ![Loader](https://img.shields.io/badge/loader-Fabric-dbd0b4?style=flat-square)
-![Minecraft](https://img.shields.io/badge/minecraft-26.1%20|%2026.2%20|%2026.4.x-5b8731?style=flat-square)
+![Minecraft](https://img.shields.io/badge/minecraft-1.20.1%20|%201.21.x%20|%2026.x-5b8731?style=flat-square)
 ![Side](https://img.shields.io/badge/side-client-4f9ec4?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-e8a236?style=flat-square)
 ![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-b06c1e?style=flat-square)
@@ -22,7 +22,7 @@
 
 FreeF5 lets you spin your third-person camera around your character without turning your body. It runs strictly on the client, adds no bloat, and behaves cleanly in both singleplayer and multiplayer.
 
-By **Ambar-Bochka Team** (`lyphodium`).
+By **Ambar-Bochka Team** ([`lyphodium`](https://github.com/lyphodium)).
 
 ## Showcase
 
@@ -47,19 +47,24 @@ By **Ambar-Bochka Team** (`lyphodium`).
 - **Front view skipped by default** (`F5` goes straight between first person and rear third person; turn it back on in settings if you want)
 - **Clean F5 transitions** with no single-frame reverse flash or snap
 - **Direct crosshair aiming** for mining, placing blocks, attacking, eating, bows, shields, and item use, with live target preview
-- **Mounts and vehicles** supported out of the box (horses, camels, happy ghasts, pigs, striders, boats, minecarts)
+- **Mounts and vehicles** supported out of the box (horses, camels, happy ghasts on `1.21.11`/`26.x`, pigs, striders, boats, minecarts)
 - **Swimming and elytra** have separate toggles and stay **off by default**, keeping water and flight completely vanilla with zero jitter unless enabled
 - **Multiplayer safe**: client-side only, zero custom packets, zero telemetry, respects boat yaw limits
-- **No required dependencies** beyond Fabric Loader; install optional **Mod Menu** + **YetAnotherConfigLib (YACL)** for the in-game settings screen
+- **No required dependencies** beyond Fabric Loader; install optional **Mod Menu** + **YetAnotherConfigLib (YACL)** for the in-game settings screen (with clickable author link to GitHub right in Mod Menu)
 - **English and Russian** included
 
 ## Supported Versions
 
 | Minecraft | File | Java |
 | --- | --- | :---: |
-| `26.4`, `26.4.1` | `freef5-1.0.0+mc26.4.jar` | 25 |
-| `26.2` | `freef5-1.0.0+mc26.2.jar` | 25 |
-| `26.1` to `26.1.2` | `freef5-1.0.0+mc26.1.jar` | 25 |
+| `26.4`, `26.4.1` | `freef5-1.1.0+mc26.4.jar` | 25 |
+| `26.3` | `freef5-1.1.0+mc26.3.jar` | 25 |
+| `26.2` | `freef5-1.1.0+mc26.2.jar` | 25 |
+| `26.1` to `26.1.2` | `freef5-1.1.0+mc26.1.jar` | 25 |
+| `1.21.11` | `freef5-1.1.0+mc1.21.11.jar` | 21 |
+| `1.21.4` | `freef5-1.1.0+mc1.21.4.jar` | 21 |
+| `1.21.1` | `freef5-1.1.0+mc1.21.1.jar` | 21 |
+| `1.20.1` | `freef5-1.1.0+mc1.20.1.jar` | 17 |
 
 Download the matching jar from **Releases**.
 
@@ -83,13 +88,11 @@ Optional keybinds under **Controls -> Key Binds -> FreeF5** (unbound by default)
 
 ## Build from Source
 
-Requires Java 25.
+Requires Java 25 (and Java 21 toolchain for `1.20.1` to `1.21.11`).
 
 ```powershell
 .\gradlew.bat build
 ```
-
-Release jars appear in `build/releases/`.
 
 ## License
 

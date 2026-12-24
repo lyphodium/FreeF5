@@ -11,6 +11,11 @@
 		"Ambar-Bochka Team"
 	],
 	"license": "All-Rights-Reserved",
+	"contact": {
+		"homepage": "https://github.com/lyphodium/FreeF5",
+		"sources": "https://github.com/lyphodium/FreeF5",
+		"issues": "https://github.com/lyphodium/FreeF5/issues"
+	},
 	"icon": "assets/freef5/icon.png",
 	"environment": "client",
 	"entrypoints": {
