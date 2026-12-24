@@ -22,8 +22,6 @@
 
 FreeF5 lets you spin your third-person camera around your character without turning your body. It runs strictly on the client, adds no bloat, and behaves cleanly in both singleplayer and multiplayer.
 
-By **Ambar-Bochka Team** ([`lyphodium`](https://github.com/lyphodium)).
-
 ## Showcase
 
 | 360° Free Orbit | 8-Way Movement (Fixed Camera) |
