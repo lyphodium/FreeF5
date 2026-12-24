@@ -1,0 +1,19 @@
+# Gradle & build outputs
+.gradle/
+build/
+run/
+out/
+
+# IDE metadata
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.hprof
+hs_err_pid*.log

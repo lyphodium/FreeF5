@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "freef5",
+	"version": "${version}",
+	"name": "FreeF5",
+	"description": "Free 360° third-person camera with 8-way movement, accurate crosshair aiming, and smooth mount, swimming & elytra support. By Ambar-Bochka Team (lyphodium).",
+	"authors": [
+		"lyphodium"
+	],
+	"contributors": [
+		"Ambar-Bochka Team"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/freef5/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.lyphodium.freef5.FreeF5"
+		],
+		"modmenu": [
+			"com.lyphodium.freef5.integration.FreeF5ModMenu"
+		]
+	},
+	"mixins": [
+		"freef5.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.4 <=26.4.1",
+		"java": ">=25"
+	},
+	"suggests": {
+		"modmenu": "*",
+		"yet_another_config_lib_v3": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"badges": []
+		},
+		"team": "Ambar-Bochka Team"
+	}
+}
