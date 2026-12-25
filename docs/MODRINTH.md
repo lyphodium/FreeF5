@@ -1,38 +1,26 @@
-<!-- Ready to paste on Modrinth (English + Russian). Upload docs/*.gif and docs/settings.png to the Modrinth Gallery or point to raw GitHub URLs. -->
-
 # FreeF5
 
-Free 360° third-person camera for Minecraft Fabric (`1.20.1`, `1.21.1`, `1.21.4`, `1.21.11`, `26.1` to `26.4.1`). Client-side only, zero required dependencies, multiplayer safe.
-
-Created by **Ambar-Bochka Team** (`lyphodium`).
+Free 360° third-person camera for Minecraft Fabric (`1.20.1`, `1.21.1`, `1.21.4`, `1.21.11`, `26.1` to `26.4.1`). Client-side only, works in singleplayer and multiplayer.
 
 ## Features
-- Free 360° orbit camera in rear third-person view (`F5`)
-- 8-way camera-relative walking with smooth body rotation
-- Front third-person view skipped by default (`F5` toggles first person and rear third person; configurable)
-- Clean instant `F5` transitions with no reverse-frame flash
-- Break, place, attack, shoot bows, shield, eat, and use items straight at your crosshair
-- Works on mounts and vehicles (horses, camels, happy ghasts on `1.21.11`/`26.x`, pigs, striders, boats, minecarts)
-- Swimming and elytra have separate toggles, both **off by default** so water and flight stay pure vanilla unless enabled
-- Simple 7-toggle settings screen via optional **Mod Menu** + **YACL**
-- Clickable author link in Mod Menu opening `github.com/lyphodium`
-- No custom packets, no telemetry, no required dependencies beyond Fabric Loader
-
-## Showcase
-Upload `docs/orbit.gif`, `docs/movement.gif`, `docs/running.gif`, `docs/mount.gif`, and `docs/settings.png` to the Modrinth Gallery or use their raw GitHub URLs.
+- 360° orbit camera in third-person view (`F5`)
+- 8-directional camera-relative movement
+- Front third-person view skipped by default (toggleable)
+- Aim toward crosshair when mining, placing, attacking, or using items
+- Mount and vehicle support (horses, camels, happy ghasts on `1.21.11`/`26.x`, pigs, striders, boats, minecarts)
+- Optional swimming and elytra toggles (off by default)
+- In-game settings via optional **Mod Menu** + **YACL** with animated previews
+- English and Russian included
 
 ## По-русски
-**FreeF5** добавляет свободную камеру от третьего лица на 360° для Fabric (`1.20.1`, `1.21.1`, `1.21.4`, `1.21.11`, `26.1` .. `26.4.1`). Работает только на клиенте, без обязательных зависимостей и безопасно для мультиплеера.
+Свободная камера от третьего лица на 360° для Fabric (`1.20.1`, `1.21.1`, `1.21.4`, `1.21.11`, `26.1` .. `26.4.1`). Работает на клиенте в одиночной игре и на серверах.
 
-- Обзор на 360° в заднем виде (`F5`) и ходьба в 8 направлений относительно камеры
-- Передний вид пропущен по умолчанию (при желании возвращается в настройках)
-- Копание, стройка, удары и использование предметов работают прямо по прицелу
-- Поддержка маунтов, лодок и вагонеток
-- Плавание и элитры разделены и выключены по умолчанию (в воде и в полёте чистая ванила)
-- Простые настройки из 7 переключателей через опциональные **Mod Menu** + **YACL**
-- Кликабельный ник автора в Mod Menu (открывает GitHub)
-- Русский и английский интерфейс
+- Обзор на 360° (`F5`) и ходьба в 8 направлений
+- Вид спереди пропущен по умолчанию (настраивается)
+- Наведение на прицел при копании, стройке, атаке и использовании предметов
+- Маунты, лодки и вагонетки
+- Плавание и элитры вынесены отдельно (выключены по умолчанию)
+- Настройки через опциональные **Mod Menu** + **YACL** с анимированными превью
 
 ## License
-All Rights Reserved (Source-Available) by **Ambar-Bochka Team** (`lyphodium`).
-Free to use in non-monetized modpacks with credit and a link back. No reuploads or unauthorized forks.
+All Rights Reserved (Source-Available). Free to include the unmodified JAR in non-monetized modpacks with credit and a link back.
