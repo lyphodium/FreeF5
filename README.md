@@ -4,10 +4,6 @@
 
 <br />
 
-<img src="src/main/resources/assets/freef5/icon.png" width="96" height="96" alt="FreeF5 icon" />
-
-# FreeF5
-
 **Free 360° third-person camera for Minecraft Fabric**
 
 [English](README.md) | [Русский](README.ru.md)
