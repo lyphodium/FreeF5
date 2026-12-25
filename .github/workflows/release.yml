@@ -1,0 +1,170 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.1.2)"
+        required: true
+        type: string
+      publish_modrinth:
+        description: "Publish to Modrinth"
+        default: true
+        type: boolean
+      publish_curseforge:
+        description: "Publish to CurseForge"
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Resolve version
+        id: meta
+        shell: bash
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          VER="${TAG#v}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+
+      - name: Build all targets
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Stage release JARs
+        shell: bash
+        run: |
+          VER="${{ steps.meta.outputs.version }}"
+          mkdir -p build/releases
+          cp "build/libs/freef5-${VER}.jar" "build/releases/freef5-${VER}+mc26.4.jar"
+          cp "versions/mc26.3/build/libs/freef5-mc26.3-${VER}.jar" "build/releases/freef5-${VER}+mc26.3.jar"
+          cp "versions/mc26.2/build/libs/freef5-mc26.2-${VER}.jar" "build/releases/freef5-${VER}+mc26.2.jar"
+          cp "versions/mc26.1/build/libs/freef5-mc26.1-${VER}.jar" "build/releases/freef5-${VER}+mc26.1.jar"
+          cp "versions/mc1.21.11/build/libs/freef5-mc1.21.11-${VER}.jar" "build/releases/freef5-${VER}+mc1.21.11.jar"
+          cp "versions/mc1.21.4/build/libs/freef5-mc1.21.4-${VER}.jar" "build/releases/freef5-${VER}+mc1.21.4.jar"
+          cp "versions/mc1.21.1/build/libs/freef5-mc1.21.1-${VER}.jar" "build/releases/freef5-${VER}+mc1.21.1.jar"
+          cp "versions/mc1.20.1/build/libs/freef5-mc1.20.1-${VER}.jar" "build/releases/freef5-${VER}+mc1.20.1.jar"
+          ls -la build/releases
+
+      - name: Upload built JARs
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-jars
+          path: build/releases/*.jar
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: FreeF5 ${{ steps.meta.outputs.version }}
+          generate_release_notes: true
+          files: build/releases/*.jar
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - target: "26.4"
+            label: "26.4-26.4.1"
+            game_versions: "26.4\n26.4.1"
+            java: "25"
+          - target: "26.3"
+            label: "26.3"
+            game_versions: "26.3"
+            java: "25"
+          - target: "26.2"
+            label: "26.2"
+            game_versions: "26.2"
+            java: "25"
+          - target: "26.1"
+            label: "26.1-26.1.2"
+            game_versions: "26.1\n26.1.1\n26.1.2"
+            java: "25"
+          - target: "1.21.11"
+            label: "1.21.11"
+            game_versions: "1.21.11"
+            java: "21"
+          - target: "1.21.4"
+            label: "1.21.4"
+            game_versions: "1.21.4"
+            java: "21"
+          - target: "1.21.1"
+            label: "1.21.1"
+            game_versions: "1.21.1"
+            java: "21"
+          - target: "1.20.1"
+            label: "1.20.1"
+            game_versions: "1.20.1"
+            java: "17"
+    steps:
+      - name: Download built JARs
+        uses: actions/download-artifact@v4
+        with:
+          name: release-jars
+          path: build/releases
+
+      - name: Publish to Modrinth
+        if: ${{ (github.event_name == 'push' || inputs.publish_modrinth) && env.MODRINTH_TOKEN != '' }}
+        uses: Kira-NT/mc-publish@v3.3.2
+        with:
+          modrinth-id: 64nuVQNa
+          modrinth-token: ${{ env.MODRINTH_TOKEN }}
+          files: build/releases/freef5-${{ needs.build.outputs.version }}+mc${{ matrix.target }}.jar
+          name: FreeF5 ${{ needs.build.outputs.version }} (${{ matrix.label }})
+          version: ${{ needs.build.outputs.version }}+mc${{ matrix.target }}
+          version-type: release
+          loaders: fabric
+          environment: client
+          game-versions: ${{ matrix.game_versions }}
+          java: ${{ matrix.java }}
+          changelog: FreeF5 ${{ needs.build.outputs.version }} for Minecraft ${{ matrix.label }} (Fabric).
+
+      - name: Publish to CurseForge
+        if: ${{ (github.event_name == 'push' || inputs.publish_curseforge) && env.CURSEFORGE_TOKEN != '' }}
+        uses: Kira-NT/mc-publish@v3.3.2
+        with:
+          curseforge-id: 1902982
+          curseforge-token: ${{ env.CURSEFORGE_TOKEN }}
+          files: build/releases/freef5-${{ needs.build.outputs.version }}+mc${{ matrix.target }}.jar
+          name: FreeF5 ${{ needs.build.outputs.version }} (${{ matrix.label }})
+          version: ${{ needs.build.outputs.version }}+mc${{ matrix.target }}
+          version-type: release
+          loaders: fabric
+          environment: client
+          game-versions: ${{ matrix.game_versions }}
+          java: ${{ matrix.java }}
+          changelog: FreeF5 ${{ needs.build.outputs.version }} for Minecraft ${{ matrix.label }} (Fabric).

@@ -40,7 +40,12 @@
 	},
 	"custom": {
 		"modmenu": {
-			"badges": []
+			"badges": [],
+			"links": {
+				"modmenu.github_releases": "https://github.com/lyphodium/FreeF5/releases",
+				"modmenu.modrinth": "https://modrinth.com/mod/freef5",
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/freef5"
+			}
 		},
 		"team": "Ambar-Bochka Team"
 	}
