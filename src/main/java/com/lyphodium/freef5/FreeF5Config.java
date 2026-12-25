@@ -3,7 +3,6 @@ package com.lyphodium.freef5;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
-import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -25,7 +24,7 @@ public final class FreeF5Config {
 	public boolean supportElytra = false;
 
 	public static Path path() {
-		return FabricLoader.getInstance().getConfigDir().resolve(FILE_NAME);
+		return FreeF5Platform.configDir().resolve(FILE_NAME);
 	}
 
 	public static FreeF5Config load() {

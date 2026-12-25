@@ -1,0 +1,96 @@
+// Shared NeoForge build logic. Reuses core sources directly from the root repository
+// and existing MC version overlays so gameplay logic stays 100% single-source.
+
+def repoRoot = rootDir.parentFile
+def baseSrc = new File(repoRoot, 'src/main/java')
+def baseRes = new File(repoRoot, 'src/main/resources')
+def mcOverlayDir = project.hasProperty('mc_overlay') ? new File(repoRoot, "versions/${project.property('mc_overlay')}/src/main/java") : null
+def loaderSharedSrc = new File(rootDir, 'neoforge-shared/src/main/java')
+def ownSrc = file('src/main/java')
+def generatedSrc = layout.buildDirectory.dir('generated-src')
+def javaRelease = project.property('java_release').toInteger()
+
+def fabricOnlyFiles = [
+		'com/lyphodium/freef5/FreeF5.java',
+		'com/lyphodium/freef5/FreeF5Platform.java',
+		'com/lyphodium/freef5/FreeF5MixinPlugin.java',
+		'com/lyphodium/freef5/integration/FreeF5ModMenu.java',
+		'com/lyphodium/freef5/integration/ModMenuHeadRenderer.java',
+		'com/lyphodium/freef5/mixin/ModsScreenMixin.java',
+		'com/lyphodium/freef5/mixin/MouseHandlerMixin.java'
+] as Set
+
+def existsInAny = { List<File> dirs, String rel ->
+	dirs.any { d -> d != null && new File(d, rel).exists() }
+}
+
+def prepareSources = tasks.register('prepareSources', Sync) {
+	into generatedSrc
+	from(baseSrc) {
+		exclude { d ->
+			!d.isDirectory() && (fabricOnlyFiles.contains(d.relativePath.pathString)
+					|| existsInAny([mcOverlayDir, loaderSharedSrc, ownSrc], d.relativePath.pathString))
+		}
+	}
+	if (mcOverlayDir != null && mcOverlayDir.exists()) {
+		from(mcOverlayDir) {
+			exclude { d ->
+				!d.isDirectory() && (fabricOnlyFiles.contains(d.relativePath.pathString)
+						|| existsInAny([loaderSharedSrc, ownSrc], d.relativePath.pathString))
+			}
+		}
+	}
+	from(loaderSharedSrc) {
+		exclude { d -> !d.isDirectory() && existsInAny([ownSrc], d.relativePath.pathString) }
+	}
+	if (ownSrc.exists()) {
+		from(ownSrc)
+	}
+}
+
+sourceSets.main.java.srcDirs = [generatedSrc]
+
+tasks.named('compileJava') {
+	dependsOn prepareSources
+}
+
+processResources {
+	def modVersion = project.version
+	def mcRange = project.property('mc_range').toString()
+	def neoRange = project.property('neo_range').toString()
+	def loaderRange = project.property('loader_range').toString()
+	inputs.property 'version', modVersion
+	inputs.property 'mcRange', mcRange
+	inputs.property 'neoRange', neoRange
+	inputs.property 'loaderRange', loaderRange
+
+	from(baseRes) {
+		exclude 'fabric.mod.json'
+		exclude 'freef5.mixins.json'
+	}
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand 'version': modVersion,
+				'mc_range': mcRange,
+				'neo_range': neoRange,
+				'loader_range': loaderRange
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = javaRelease
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(javaRelease < 21 ? 21 : javaRelease)
+	}
+	sourceCompatibility = JavaVersion.toVersion(javaRelease)
+	targetCompatibility = JavaVersion.toVersion(javaRelease)
+}
+
+jar {
+	from(new File(repoRoot, 'LICENSE')) {
+		rename { "${it}_freef5" }
+	}
+}

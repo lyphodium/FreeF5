@@ -1,0 +1,17 @@
+{
+	"required": true,
+	"package": "com.lyphodium.freef5.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"plugin": "com.lyphodium.freef5.FreeF5MixinPlugin",
+	"client": [
+		"CameraAccessor",
+		"CameraMixin",
+		"KeyboardInputMixin",
+		"MinecraftMixin",
+		"MouseHandlerMixin",
+		"OptionsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

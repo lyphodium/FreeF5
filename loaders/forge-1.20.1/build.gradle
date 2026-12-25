@@ -1,0 +1,122 @@
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev.legacyforge'
+}
+
+def repoRoot = rootDir.parentFile
+def baseSrc = new File(repoRoot, 'src/main/java')
+def baseRes = new File(repoRoot, 'src/main/resources')
+def mcOverlayDir = new File(repoRoot, 'versions/mc1.20.1/src/main/java')
+def ownSrc = file('src/main/java')
+def generatedSrc = layout.buildDirectory.dir('generated-src')
+
+def fabricOnlyFiles = [
+		'com/lyphodium/freef5/FreeF5.java',
+		'com/lyphodium/freef5/FreeF5Platform.java',
+		'com/lyphodium/freef5/FreeF5MixinPlugin.java',
+		'com/lyphodium/freef5/integration/FreeF5ModMenu.java',
+		'com/lyphodium/freef5/integration/ModMenuHeadRenderer.java',
+		'com/lyphodium/freef5/mixin/ModsScreenMixin.java',
+		'com/lyphodium/freef5/mixin/MouseHandlerMixin.java'
+] as Set
+
+def existsInAny = { List<File> dirs, String rel ->
+	dirs.any { d -> d != null && new File(d, rel).exists() }
+}
+
+def prepareSources = tasks.register('prepareSources', Sync) {
+	into generatedSrc
+	from(baseSrc) {
+		exclude { d ->
+			!d.isDirectory() && (fabricOnlyFiles.contains(d.relativePath.pathString)
+					|| existsInAny([mcOverlayDir, ownSrc], d.relativePath.pathString))
+		}
+	}
+	from(mcOverlayDir) {
+		exclude { d ->
+			!d.isDirectory() && (fabricOnlyFiles.contains(d.relativePath.pathString)
+					|| existsInAny([ownSrc], d.relativePath.pathString))
+		}
+	}
+	from(ownSrc)
+}
+
+sourceSets.main.java.srcDirs = [generatedSrc]
+
+tasks.named('compileJava') {
+	dependsOn prepareSources
+}
+
+repositories {
+	maven {
+		name = 'Xander Maven'
+		url = 'https://maven.isxander.dev/releases'
+	}
+	mavenCentral()
+}
+
+legacyForge {
+	version = project.property('forge_version').toString()
+	runs {
+		client {
+			client()
+			systemProperty 'forge.logging.console.level', 'info'
+		}
+	}
+	mods {
+		freef5 {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+mixin {
+	add sourceSets.main, 'freef5.refmap.json'
+	config 'freef5.mixins.json'
+}
+
+dependencies {
+	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+	modCompileOnly "dev.isxander:yet-another-config-lib:${project.yacl_version}"
+}
+
+processResources {
+	def modVersion = project.version
+	inputs.property 'version', modVersion
+
+	from(baseRes) {
+		exclude 'fabric.mod.json'
+		exclude 'freef5.mixins.json'
+	}
+	filesMatching('META-INF/mods.toml') {
+		expand 'version': modVersion
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 17
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+base {
+	archivesName = 'freef5-forge-1.20.1'
+}
+
+jar {
+	from(new File(repoRoot, 'LICENSE')) {
+		rename { "${it}_freef5" }
+	}
+	manifest {
+		attributes([
+				'MixinConfigs': 'freef5.mixins.json'
+		])
+	}
+}
